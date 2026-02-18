@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🌸 Για σένα</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#17113a;
+      --pink:#ff5fa2;
+      --pink2:#ff89c4;
+      --yellow:#ffd36e;
+      --stem:#2ecc71;
+      --leaf:#1fa85a;
+      --text:#f6f7ff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 20%, rgba(255,95,162,.20), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(255,211,110,.18), transparent 60%),
+        radial-gradient(1000px 900px at 50% 90%, rgba(120,120,255,.14), transparent 55%),
+        linear-gradient(140deg,var(--bg1),var(--bg2));
+      overflow:hidden;
+    }
+
+    .card{
+      width:min(92vw, 420px);
+      padding:22px 18px 18px;
+      border-radius:22px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 20px 70px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      text-align:center;
+      position:relative;
+    }
+
+    h1{
+      margin:0 0 6px;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    p{
+      margin:0 0 16px;
+      opacity:.9;
+      line-height:1.35;
+      font-size:14.5px;
+    }
+
+    .hint{
+      margin-top:10px;
+      font-size:12.5px;
+      opacity:.8;
+    }
+
+    /* flower */
+    .stage{
+      height:320px;
+      display:grid;
+      place-items:center;
+      position:relative;
+    }
+
+    .flower{
+      position:relative;
+      width:220px;
+      height:260px;
+      cursor:pointer;
+      user-select:none;
+      transform-origin: 50% 85%;
+      animation: float 4.8s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{ transform: translateY(0) rotate(-0.6deg); }
+      50%{ transform: translateY(-8px) rotate(0.6deg); }
+    }
+
+    .petal{
+      position:absolute;
+      left:50%;
+      top:72px;
+      width:86px;
+      height:112px;
+      transform-origin: 50% 95%;
+      border-radius: 70% 70% 65% 65% / 70% 70% 55% 55%;
+      background: radial-gradient(circle at 30% 25%, #fff, rgba(255,255,255,.25) 18%, transparent 45%),
+                  linear-gradient(160deg, var(--pink2), var(--pink));
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.25));
+      opacity:0;
+      transform: translate(-50%, 0) scale(.6) rotate(var(--r)) translateY(12px);
+      animation: bloom 900ms cubic-bezier(.2,.9,.2,1) forwards;
+      animation-delay: var(--d);
+    }
+
+    @keyframes bloom{
+      to{
+        opacity:1;
+        transform: translate(-50%, 0) scale(1) rotate(var(--r)) translateY(0);
+      }
+    }
+
+    .center{
+      position:absolute;
+      left:50%;
+      top:118px;
+      width:54px;
+      height:54px;
+      transform:translateX(-50%);
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.15) 18%, transparent 45%),
+                  radial-gradient(circle at 50% 55%, #ffe7a8 0%, var(--yellow) 55%, #f7b93b 100%);
+      box-shadow: 0 10px 18px rgba(0,0,0,.25);
+      opacity:0;
+      animation: pop 650ms ease forwards;
+      animation-delay: 560ms;
+    }
+    @keyframes pop{
+      0%{ opacity:0; transform:translateX(-50%) scale(.6); }
+      100%{ opacity:1; transform:translateX(-50%) scale(1); }
+    }
+
+    .stem{
+      position:absolute;
+      left:50%;
+      top:160px;
+      width:14px;
+      height:120px;
+      transform:translateX(-50%);
+      border-radius:999px;
+      background: linear-gradient(180deg, #49e38e, var(--stem));
+      box-shadow: inset 0 -10px 16px rgba(0,0,0,.18);
+    }
+
+    .leaf{
+      position:absolute;
+      top:210px;
+      width:66px;
+      height:34px;
+      background: linear-gradient(160deg, #4cf0a1, var(--leaf));
+      border-radius: 90% 10% 90% 10% / 70% 30% 70% 30%;
+      box-shadow: 0 12px 18px rgba(0,0,0,.25);
+      transform-origin: 0% 50%;
+      opacity:.98;
+    }
+    .leaf.left{
+      left:calc(50% - 6px);
+      transform: translateX(-100%) rotate(-18deg);
+      filter: hue-rotate(-8deg);
+    }
+    .leaf.right{
+      left:calc(50% + 6px);
+      transform: rotate(200deg) scaleX(-1);
+    }
+
+    /* sparkle hearts */
+    .burst{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+    }
+    .heart{
+      position:absolute;
+      left:50%;
+      top:120px;
+      width:12px;
+      height:12px;
+      transform: translate(-50%,-50%) rotate(45deg);
+      background: rgba(255,95,162,.95);
+      border-radius: 3px;
+      opacity:0;
+    }
+    .heart::before,.heart::after{
+      content:"";
+      position:absolute;
+      width:12px;height:12px;
+      border-radius:999px;
+      background: inherit;
+    }
+    .heart::before{ left:-6px; top:0; }
+    .heart::after{ left:0; top:-6px; }
+
+    .msg{
+      margin-top:6px;
+      font-size:14px;
+      min-height:20px;
+      opacity:.92;
+    }
+
+    .btn{
+      margin-top:14px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn:active{ transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌸 Ένα λουλούδι για σένα</h1>
+    <p>Πάτα το λουλούδι για μια μικρή έκπληξη.</p>
+
+    <div class="stage">
+      <div class="flower" id="flower" aria-label="flower">
+        <!-- petals -->
+        <div class="petal" style="--r:-50deg; --d:0ms;"></div>
+        <div class="petal" style="--r:-25deg; --d:80ms;"></div>
+        <div class="petal" style="--r:0deg;   --d:160ms;"></div>
+        <div class="petal" style="--r:25deg;  --d:240ms;"></div>
+        <div class="petal" style="--r:50deg;  --d:320ms;"></div>
+        <div class="petal" style="--r:75deg;  --d:400ms;"></div>
+        <div class="petal" style="--r:100deg; --d:480ms;"></div>
+        <div class="petal" style="--r:125deg; --d:560ms;"></div>
+        <div class="petal" style="--r:150deg; --d:640ms;"></div>
+
+        <div class="center"></div>
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <div class="burst" id="burst"></div>
+      </div>
+    </div>
+
+    <div class="msg" id="msg">💗</div>
+    <button class="btn" id="copyBtn">Αντιγραφή μηνύματος για Insta</button>
+    <div class="hint">Tip: Στείλ’ της το link + το μήνυμα 😉</div>
+  </div>
+
+  <script>
+    const flower = document.getElementById('flower');
+    const burst = document.getElementById('burst');
+    const msg = document.getElementById('msg');
+    const copyBtn = document.getElementById('copyBtn');
+
+    const messages = [
+      "🌸 Για σένα — ελπίζω να σου φτιάξει τη μέρα.",
+      "💗 Μικρή έκπληξη γιατί το αξίζεις.",
+      "✨ Αν χαμογέλασες, πέτυχε.",
+      "🌼 Μια αγκαλιά από μακριά."
+    ];
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function makeHearts(){
+      burst.innerHTML = "";
+      const n = 14;
+      for(let i=0;i<n;i++){
+        const h = document.createElement('div');
+        h.className = "heart";
+        const angle = rand(-Math.PI, Math.PI);
+        const r = rand(25, 95);
+        const x = Math.cos(angle) * r;
+        const y = Math.sin(angle) * r - rand(10, 40);
+        const s = rand(.8, 1.4);
+
+        h.style.opacity = 0;
+        h.style.transform = `translate(-50%,-50%) rotate(45deg) scale(${s})`;
+        burst.appendChild(h);
+
+        // animate
+        h.animate([
+          { transform: `translate(-50%,-50%) rotate(45deg) scale(${s}) translate(0,0)`, opacity: 0 },
+          { opacity: 1, offset: 0.15 },
+          { transform: `translate(-50%,-50%) rotate(45deg) scale(${s}) translate(${x}px,${y}px)`, opacity: 0 }
+        ], {
+          duration: 900,
+          easing: "cubic-bezier(.2,.8,.2,1)",
+          delay: i*18
+        });
+      }
+    }
+
+    function newMessage(){
+      msg.textContent = messages[Math.floor(Math.random()*messages.length)];
+    }
+
+    function replayBloom(){
+      // restart petals animation by cloning
+      const clone = flower.cloneNode(true);
+      flower.replaceWith(clone);
+
+      // rebind
+      clone.id = "flower";
+      clone.addEventListener("click", onClick);
+      document.getElementById("copyBtn").addEventListener("click", copyText);
+      // burst/msg references re-find
+      setTimeout(() => {
+        makeHearts();
+        newMessage();
+      }, 80);
+    }
+
+    function onClick(){
+      makeHearts();
+      newMessage();
+      // little "bounce"
+      flower.animate([
+        { transform: "translateY(0) rotate(-0.6deg)" },
+        { transform: "translateY(-10px) rotate(0.8deg)" },
+        { transform: "translateY(0) rotate(-0.6deg)" }
+      ], { duration: 520, easing: "ease-out" });
+    }
+
+    function copyText(){
+      const text = `Σου έφτιαξα ένα μικρό λουλούδι 🌸\nΠάτα εδώ: (βάλε το link σου)\n\n${msg.textContent}`;
+      navigator.clipboard?.writeText(text).then(()=>{
+        copyBtn.textContent = "✅ Αντιγράφηκε!";
+        setTimeout(()=> copyBtn.textContent = "Αντιγραφή μηνύματος για Insta", 1400);
+      }).catch(()=>{
+        alert("Δεν μπόρεσα να αντιγράψω αυτόματα. Κάνε χειροκίνητα copy το κείμενο.");
+      });
+    }
+
+    flower.addEventListener("click", onClick);
+    copyBtn.addEventListener("click", copyText);
+  </script>
+</body>
+</html>
