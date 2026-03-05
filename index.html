@@ -6,32 +6,42 @@
   <title></title>
   <style>
     :root{
-      --bg:#05040a;
-      --violet:#b67cff;
-      --violet2:#7b34ff;
-      --pink:#ff7bd6;
-      --leaf:#1de07a;
-      --leaf2:#0bb85e;
-      --stem:#2fe38f;
-      --stem2:#14b96c;
-    }
+      --bg:#05030a;
 
+      --rose1:#ff4fa4;
+      --rose2:#b44bff;
+      --rose3:#ff86c8;
+
+      --stem1:#2ae28f;
+      --stem2:#12b86b;
+
+      --leaf1:#1ee07c;
+      --leaf2:#0aa657;
+
+      --cactus1:#38f5a2;
+      --cactus2:#12c978;
+      --cactus3:#0aa05f;
+
+      --pot1:#3a2a52;
+      --pot2:#241635;
+      --sand:#ffdba3;
+    }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0;
-      background: radial-gradient(900px 700px at 50% 70%, rgba(124,52,255,.14), transparent 55%),
-                  radial-gradient(600px 500px at 35% 65%, rgba(255,123,214,.10), transparent 55%),
-                  radial-gradient(800px 650px at 70% 60%, rgba(182,124,255,.10), transparent 55%),
-                  var(--bg);
+      background:
+        radial-gradient(900px 700px at 50% 70%, rgba(180,75,255,.14), transparent 55%),
+        radial-gradient(700px 600px at 45% 60%, rgba(255,79,164,.10), transparent 55%),
+        radial-gradient(900px 700px at 60% 55%, rgba(255,134,200,.08), transparent 55%),
+        var(--bg);
       overflow:hidden;
     }
 
-    /* Center scene */
     .scene{
       position:relative;
-      width:min(92vw, 520px);
-      height:min(92vh, 780px);
+      width:min(94vw, 640px);
+      height:min(92vh, 860px);
       margin:auto;
       display:grid;
       place-items:end center;
@@ -39,220 +49,300 @@
       isolation:isolate;
     }
 
-    /* Soft vignette */
     .vignette{
-      position:absolute; inset:-20%;
-      background: radial-gradient(circle at 50% 60%, transparent 35%, rgba(0,0,0,.65) 75%);
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 50% 60%, transparent 33%, rgba(0,0,0,.68) 74%);
       pointer-events:none;
       z-index:10;
       mix-blend-mode:multiply;
     }
 
-    /* Ground glow */
     .ground{
       position:absolute;
       left:50%;
-      bottom:28px;
-      width:420px;
-      height:160px;
+      bottom:18px;
+      width:520px;
+      height:190px;
       transform:translateX(-50%);
-      background: radial-gradient(closest-side at 50% 40%, rgba(182,124,255,.18), transparent 65%),
-                  radial-gradient(closest-side at 45% 45%, rgba(255,123,214,.10), transparent 70%);
+      background:
+        radial-gradient(closest-side at 45% 48%, rgba(180,75,255,.18), transparent 65%),
+        radial-gradient(closest-side at 52% 52%, rgba(255,79,164,.12), transparent 70%),
+        radial-gradient(closest-side at 62% 54%, rgba(30,224,124,.08), transparent 70%);
       filter: blur(2px);
       z-index:0;
       pointer-events:none;
     }
 
-    /* Particles */
-    .spark{
-      position:absolute;
-      inset:0;
-      pointer-events:none;
-      z-index:6;
-    }
+    /* romantic sparkles */
+    .spark{ position:absolute; inset:0; pointer-events:none; z-index:7; }
     .p{
       position:absolute;
       left:50%;
-      bottom:250px;
-      width:4px;height:4px;
-      border-radius:999px;
-      background: rgba(182,124,255,.85);
-      filter: drop-shadow(0 0 10px rgba(182,124,255,.8)) drop-shadow(0 0 18px rgba(255,123,214,.35));
+      bottom:290px;
+      width:4px;height:4px;border-radius:999px;
+      background: rgba(255,134,200,.85);
+      filter: drop-shadow(0 0 10px rgba(255,134,200,.65))
+              drop-shadow(0 0 18px rgba(180,75,255,.25));
       opacity:0;
       transform:translate(-50%,0);
-      animation: floatUp 3.4s linear infinite;
+      animation: floatUp 3.8s linear infinite;
       animation-delay: var(--d);
     }
     .p:nth-child(odd){
-      background: rgba(255,123,214,.8);
-      filter: drop-shadow(0 0 10px rgba(255,123,214,.7)) drop-shadow(0 0 18px rgba(182,124,255,.35));
+      background: rgba(180,75,255,.85);
+      filter: drop-shadow(0 0 10px rgba(180,75,255,.65))
+              drop-shadow(0 0 18px rgba(255,79,164,.22));
+    }
+    .p:nth-child(3n){
+      background: rgba(46,227,143,.75);
+      filter: drop-shadow(0 0 10px rgba(46,227,143,.45))
+              drop-shadow(0 0 18px rgba(180,75,255,.18));
     }
     @keyframes floatUp{
       0%   { opacity:0; transform: translate(calc(-50% + var(--x)), 0) scale(.9); }
-      10%  { opacity:.9; }
-      60%  { opacity:.75; }
-      100% { opacity:0; transform: translate(calc(-50% + var(--x)), calc(-1 * var(--y))) scale(1.15); }
+      12%  { opacity:.9; }
+      70%  { opacity:.75; }
+      100% { opacity:0; transform: translate(calc(-50% + var(--x)), calc(-1 * var(--y))) scale(1.2); }
     }
 
-    /* Grass */
-    .grass{
-      position:absolute;
-      left:50%;
-      bottom:18px;
-      width:520px;
-      height:260px;
-      transform:translateX(-50%);
-      z-index:2;
-      pointer-events:none;
-    }
-    .blade{
-      position:absolute;
-      bottom:0;
-      width:8px;
-      height:180px;
-      border-radius: 999px 999px 0 0;
-      background: linear-gradient(180deg, rgba(46,227,143,.95), rgba(11,184,94,.85));
-      transform-origin: 50% 100%;
-      filter: drop-shadow(0 0 12px rgba(29,224,122,.16));
-      opacity:.95;
-      animation: sway 3.6s ease-in-out infinite;
-      animation-delay: var(--d);
-      transform: rotate(var(--r)) translateX(var(--tx));
-    }
-    @keyframes sway{
-      0%,100%{ transform: rotate(calc(var(--r) - 2deg)) translateX(var(--tx)); }
-      50%{ transform: rotate(calc(var(--r) + 2deg)) translateX(var(--tx)); }
-    }
-
-    /* Flower cluster container */
-    .cluster{
-      position:relative;
-      width:360px;
-      height:520px;
-      z-index:4;
-      transform-origin: 50% 90%;
-      animation: clusterSway 4.2s ease-in-out infinite;
-      filter: drop-shadow(0 10px 35px rgba(0,0,0,.55));
-    }
-    @keyframes clusterSway{
-      0%,100%{ transform: translateY(0) rotate(-0.7deg); }
-      50%{ transform: translateY(-8px) rotate(0.9deg); }
-    }
-
-    /* Stems */
-    .stem{
-      position:absolute;
-      bottom:60px;
-      left:50%;
-      width:10px;
-      height:260px;
-      border-radius:999px;
-      background: linear-gradient(180deg, var(--stem), var(--stem2));
-      box-shadow: inset 0 -12px 16px rgba(0,0,0,.25);
-      transform-origin: 50% 100%;
-      transform: translateX(-50%) rotate(var(--r));
-      filter: drop-shadow(0 0 10px rgba(29,224,122,.10));
-    }
-
-    /* Purple base leaves (big) */
-    .base{
-      position:absolute;
-      left:50%;
-      bottom:28px;
-      width:260px;
-      height:170px;
-      transform:translateX(-50%);
-      z-index:3;
-      pointer-events:none;
-    }
-    .pl{
-      position:absolute;
-      bottom:0;
-      width:110px;
-      height:70px;
-      border-radius: 80% 20% 80% 20% / 70% 30% 70% 30%;
-      background: linear-gradient(160deg, rgba(182,124,255,.65), rgba(123,52,255,.35));
-      filter: drop-shadow(0 0 18px rgba(182,124,255,.22));
-      opacity:.95;
-      transform-origin: 0% 60%;
-      transform: translateX(var(--x)) rotate(var(--r));
-    }
-
-    /* Flower head */
-    .head{
-      position:absolute;
-      left:50%;
-      top: var(--top);
-      transform: translateX(calc(-50% + var(--hx)));
-      width:120px;
-      height:120px;
-      z-index:5;
-      transform-origin: 50% 90%;
-      animation: headSway 3.4s ease-in-out infinite;
-      animation-delay: var(--d);
-    }
-    @keyframes headSway{
-      0%,100%{ transform: translateX(calc(-50% + var(--hx))) rotate(-1.2deg); }
-      50%{ transform: translateX(calc(-50% + var(--hx))) rotate(1.2deg); }
-    }
-
-    .petal{
-      position:absolute;
-      left:50%;
-      top:30px;
-      width:54px;
-      height:68px;
-      border-radius: 70% 70% 60% 60% / 70% 70% 55% 55%;
-      transform-origin: 50% 95%;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255,255,255,.95), rgba(255,255,255,.18) 18%, transparent 44%),
-        linear-gradient(160deg, rgba(255,123,214,.95), rgba(182,124,255,.92));
-      filter:
-        drop-shadow(0 0 10px rgba(182,124,255,.35))
-        drop-shadow(0 0 22px rgba(255,123,214,.20));
-      transform: translateX(-50%) rotate(var(--r)) translateY(-2px);
-    }
-
-    .core{
-      position:absolute;
-      left:50%;
-      top:54px;
-      width:18px;
-      height:18px;
-      transform:translateX(-50%);
-      border-radius:999px;
-      background: radial-gradient(circle at 35% 35%, #fff, rgba(255,255,255,.15) 22%, transparent 52%),
-                  radial-gradient(circle at 50% 55%, rgba(255,216,120,.95), rgba(255,140,214,.7));
-      filter: drop-shadow(0 0 16px rgba(255,123,214,.35));
-    }
-
-    /* Click ripple (optional, subtle) */
+    /* subtle pulse on tap */
     .pulse{
       position:absolute;
       left:50%;
-      bottom:180px;
-      width:220px;height:220px;
+      bottom:190px;
+      width:260px;height:260px;
       transform:translateX(-50%);
       border-radius:999px;
-      border:1px solid rgba(182,124,255,.25);
+      border:1px solid rgba(180,75,255,.20);
       opacity:0;
       pointer-events:none;
       z-index:1;
     }
-    .pulse.on{
-      animation: pulse 900ms ease-out forwards;
-    }
+    .pulse.on{ animation: pulse 900ms ease-out forwards; }
     @keyframes pulse{
-      0%{ opacity:.0; transform:translateX(-50%) scale(.75); }
+      0%{ opacity:0; transform:translateX(-50%) scale(.78); }
       15%{ opacity:.35; }
-      100%{ opacity:0; transform:translateX(-50%) scale(1.25); }
+      100%{ opacity:0; transform:translateX(-50%) scale(1.28); }
     }
 
-    /* Make it “just the art” on mobile */
-    @media (max-width:420px){
-      .scene{padding-bottom:24px}
-      .grass{transform:translateX(-50%) scale(.92)}
-      .cluster{transform:scale(.92)}
+    /* Layout row: rose + cactus */
+    .row{
+      position:relative;
+      width:560px;
+      height:600px;
+      z-index:5;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      gap:26px;
+      transform-origin: 50% 90%;
+      filter: drop-shadow(0 14px 45px rgba(0,0,0,.55));
+    }
+
+    /* ROSE */
+    .rose{
+      position:relative;
+      width:320px;
+      height:560px;
+      transform-origin: 50% 90%;
+      animation: sway 4.6s ease-in-out infinite;
+    }
+    @keyframes sway{
+      0%,100%{ transform: translateY(0) rotate(-0.6deg); }
+      50%{ transform: translateY(-10px) rotate(0.8deg); }
+    }
+    .stem{
+      position:absolute;
+      left:50%;
+      bottom:62px;
+      width:12px;
+      height:320px;
+      transform:translateX(-50%);
+      border-radius:999px;
+      background: linear-gradient(180deg, var(--stem1), var(--stem2));
+      box-shadow: inset 0 -14px 18px rgba(0,0,0,.28);
+      filter: drop-shadow(0 0 12px rgba(30,224,124,.10));
+    }
+    .leaf{
+      position:absolute;
+      left:50%;
+      width:90px;
+      height:46px;
+      border-radius: 85% 15% 85% 15% / 70% 30% 70% 30%;
+      background: linear-gradient(160deg, var(--leaf1), var(--leaf2));
+      box-shadow: 0 12px 18px rgba(0,0,0,.25);
+      filter: drop-shadow(0 0 14px rgba(30,224,124,.12));
+      transform-origin: 0% 60%;
+      opacity:.98;
+    }
+    .leaf.l1{ bottom:210px; transform: translateX(-110%) rotate(-18deg); }
+    .leaf.l2{ bottom:150px; transform: translateX(10%) rotate(200deg) scaleX(-1); width:80px;height:40px; opacity:.95; }
+    .head{
+      position:absolute;
+      left:50%;
+      top:120px;
+      width:220px;
+      height:220px;
+      transform:translateX(-50%);
+      transform-origin: 50% 85%;
+      animation: headSway 3.9s ease-in-out infinite;
+    }
+    @keyframes headSway{
+      0%,100%{ transform:translateX(-50%) rotate(-1deg); }
+      50%{ transform:translateX(-50%) rotate(1deg); }
+    }
+    .petal{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:140px;
+      height:110px;
+      transform-origin: 25% 75%;
+      border-radius: 70% 30% 70% 30% / 65% 35% 65% 35%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,.9), rgba(255,255,255,.14) 18%, transparent 42%),
+        linear-gradient(165deg, rgba(255,134,200,.98), rgba(180,75,255,.88));
+      filter:
+        drop-shadow(0 0 14px rgba(255,79,164,.25))
+        drop-shadow(0 0 26px rgba(180,75,255,.22));
+      opacity:0;
+      transform: translate(-50%,-50%) rotate(var(--r)) translate(var(--tx), var(--ty)) scale(var(--s));
+      animation: bloom 900ms cubic-bezier(.2,.9,.2,1) forwards;
+      animation-delay: var(--d);
+    }
+    @keyframes bloom{
+      from{ opacity:0; transform: translate(-50%,-50%) rotate(var(--r)) translate(var(--tx), var(--ty)) scale(calc(var(--s)*.85)); }
+      to{ opacity:1; transform: translate(-50%,-50%) rotate(var(--r)) translate(var(--tx), var(--ty)) scale(var(--s)); }
+    }
+    .bud{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:72px;
+      height:62px;
+      transform: translate(-50%,-50%) rotate(18deg);
+      border-radius: 70% 30% 70% 30% / 65% 35% 65% 35%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.9), rgba(255,255,255,.16) 18%, transparent 45%),
+        linear-gradient(165deg, rgba(255,79,164,.98), rgba(180,75,255,.86));
+      filter: drop-shadow(0 0 16px rgba(255,134,200,.25));
+      opacity:0;
+      animation: pop 700ms ease forwards;
+      animation-delay: 650ms;
+    }
+    @keyframes pop{
+      0%{opacity:0; transform: translate(-50%,-50%) rotate(18deg) scale(.7);}
+      100%{opacity:1; transform: translate(-50%,-50%) rotate(18deg) scale(1);}
+    }
+
+    /* CACTUS */
+    .cactus{
+      position:relative;
+      width:180px;
+      height:300px;
+      transform-origin: 50% 90%;
+      animation: cactusSway 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px rgba(46,227,143,.10));
+    }
+    @keyframes cactusSway{
+      0%,100%{ transform: translateY(0) rotate(0.4deg); }
+      50%{ transform: translateY(-6px) rotate(-0.6deg); }
+    }
+
+    .pot{
+      position:absolute;
+      left:50%;
+      bottom:62px;
+      width:150px;
+      height:110px;
+      transform:translateX(-50%);
+      border-radius: 18px 18px 26px 26px;
+      background: linear-gradient(180deg, rgba(58,42,82,.95), rgba(36,22,53,.95));
+      box-shadow: inset 0 -18px 24px rgba(0,0,0,.35);
+    }
+    .pot::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:-14px;
+      width:168px;
+      height:30px;
+      transform:translateX(-50%);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(74,54,102,.95), rgba(40,24,60,.95));
+      box-shadow: 0 12px 24px rgba(0,0,0,.35);
+    }
+    .sand{
+      position:absolute;
+      left:50%;
+      bottom:150px;
+      width:136px;
+      height:20px;
+      transform:translateX(-50%);
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), transparent 35%),
+                  linear-gradient(180deg, rgba(255,219,163,.95), rgba(240,196,130,.95));
+      opacity:.9;
+      filter: drop-shadow(0 0 14px rgba(255,219,163,.10));
+    }
+
+    .cbody{
+      position:absolute;
+      left:50%;
+      bottom:170px;
+      width:88px;
+      height:170px;
+      transform:translateX(-50%);
+      border-radius: 46px 46px 42px 42px;
+      background: linear-gradient(180deg, rgba(56,245,162,.95), rgba(18,201,120,.92));
+      box-shadow: inset 0 -18px 24px rgba(0,0,0,.22);
+      filter: drop-shadow(0 0 18px rgba(46,227,143,.16));
+    }
+    /* cactus ribs */
+    .cbody::before{
+      content:"";
+      position:absolute; inset:10px 18px 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0));
+      opacity:.7;
+    }
+    .arm{
+      position:absolute;
+      bottom:210px;
+      width:52px;
+      height:100px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, rgba(56,245,162,.95), rgba(18,201,120,.92));
+      box-shadow: inset 0 -14px 18px rgba(0,0,0,.22);
+      filter: drop-shadow(0 0 16px rgba(46,227,143,.14));
+    }
+    .arm.left{
+      left:16px;
+      transform: rotate(-18deg);
+      transform-origin: 70% 90%;
+    }
+    .arm.right{
+      right:14px;
+      transform: rotate(18deg);
+      transform-origin: 30% 90%;
+      height:92px;
+      bottom:220px;
+      opacity:.96;
+    }
+    /* tiny spikes (subtle) */
+    .spike{
+      position:absolute;
+      width:6px;height:6px;
+      border-radius:999px;
+      background: rgba(255,255,255,.28);
+      filter: drop-shadow(0 0 10px rgba(56,245,162,.22));
+      opacity:.55;
+    }
+
+    @media (max-width:520px){
+      .row{width:92vw; gap:14px}
+      .rose{transform:scale(.88); transform-origin:50% 90%}
+      .cactus{transform:scale(.9); transform-origin:50% 90%}
     }
   </style>
 </head>
@@ -261,89 +351,78 @@
     <div class="ground"></div>
 
     <div class="spark" aria-hidden="true">
-      <!-- particles (manual but light) -->
-      <div class="p" style="--x:-120px;--y:220px;--d:0s;"></div>
-      <div class="p" style="--x:-70px; --y:260px;--d:.4s;"></div>
-      <div class="p" style="--x:-20px; --y:240px;--d:.9s;"></div>
-      <div class="p" style="--x:40px;  --y:270px;--d:1.3s;"></div>
-      <div class="p" style="--x:95px;  --y:235px;--d:1.8s;"></div>
-      <div class="p" style="--x:140px; --y:280px;--d:2.2s;"></div>
-      <div class="p" style="--x:-150px;--y:300px;--d:2.7s;"></div>
-      <div class="p" style="--x:10px;  --y:310px;--d:3.0s;"></div>
-      <div class="p" style="--x:160px; --y:320px;--d:3.2s;"></div>
+      <div class="p" style="--x:-170px;--y:260px;--d:0s;"></div>
+      <div class="p" style="--x:-110px;--y:300px;--d:.55s;"></div>
+      <div class="p" style="--x:-35px; --y:275px;--d:1.15s;"></div>
+      <div class="p" style="--x:45px;  --y:310px;--d:1.7s;"></div>
+      <div class="p" style="--x:120px; --y:285px;--d:2.2s;"></div>
+      <div class="p" style="--x:175px; --y:335px;--d:2.7s;"></div>
+      <div class="p" style="--x:-185px;--y:345px;--d:3.05s;"></div>
+      <div class="p" style="--x:0px;   --y:365px;--d:3.35s;"></div>
+      <div class="p" style="--x:190px; --y:375px;--d:3.65s;"></div>
     </div>
 
     <div class="pulse" id="pulse" aria-hidden="true"></div>
 
-    <!-- Purple base leaves -->
-    <div class="base" aria-hidden="true">
-      <div class="pl" style="--x:-120px;--r:-18deg;"></div>
-      <div class="pl" style="--x:-70px; --r:-8deg; width:120px;"></div>
-      <div class="pl" style="--x:-10px; --r:8deg; width:125px;"></div>
-      <div class="pl" style="--x:60px;  --r:18deg; width:115px;"></div>
-    </div>
+    <div class="row" aria-label="rose and cactus">
+      <!-- Rose -->
+      <div class="rose" aria-label="rose">
+        <div class="stem"></div>
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
 
-    <!-- Flower cluster -->
-    <div class="cluster" aria-label="flowers">
-      <div class="stem" style="--r:-12deg; height:260px;"></div>
-      <div class="stem" style="--r:0deg;   height:300px;"></div>
-      <div class="stem" style="--r:12deg;  height:240px;"></div>
-
-      <!-- Left flower -->
-      <div class="head" style="--top:170px; --hx:-72px; --d:.2s;">
-        <div class="petal" style="--r:-55deg;"></div>
-        <div class="petal" style="--r:-15deg;"></div>
-        <div class="petal" style="--r:25deg;"></div>
-        <div class="core"></div>
+        <div class="head">
+          <div class="petal" style="--r:-25deg; --tx:-46px; --ty:-10px; --s:1.05; --d:0ms;"></div>
+          <div class="petal" style="--r:20deg;  --tx:38px;  --ty:-12px; --s:1.02; --d:90ms;"></div>
+          <div class="petal" style="--r:65deg;  --tx:30px;  --ty:38px;  --s:1.00; --d:180ms;"></div>
+          <div class="petal" style="--r:112deg; --tx:-18px; --ty:52px;  --s:1.02; --d:270ms;"></div>
+          <div class="petal" style="--r:155deg; --tx:-52px; --ty:22px;  --s:1.00; --d:360ms;"></div>
+          <div class="petal" style="width:118px;height:95px; --r:-5deg;  --tx:-18px; --ty:-2px; --s:.95; --d:450ms;"></div>
+          <div class="petal" style="width:108px;height:90px; --r:35deg;  --tx:18px;  --ty:10px; --s:.94; --d:520ms;"></div>
+          <div class="petal" style="width:96px; height:82px; --r:80deg;  --tx:8px;   --ty:28px; --s:.92; --d:590ms;"></div>
+          <div class="bud"></div>
+        </div>
       </div>
 
-      <!-- Center flower -->
-      <div class="head" style="--top:120px; --hx:0px; --d:.0s;">
-        <div class="petal" style="--r:-55deg;"></div>
-        <div class="petal" style="--r:-15deg;"></div>
-        <div class="petal" style="--r:25deg;"></div>
-        <div class="core"></div>
+      <!-- Cactus -->
+      <div class="cactus" aria-label="cactus">
+        <div class="pot"></div>
+        <div class="sand"></div>
+
+        <div class="cbody">
+          <!-- spikes -->
+          <span class="spike" style="left:18px; top:24px;"></span>
+          <span class="spike" style="left:54px; top:40px;"></span>
+          <span class="spike" style="left:26px; top:64px;"></span>
+          <span class="spike" style="left:62px; top:74px;"></span>
+          <span class="spike" style="left:18px; top:96px;"></span>
+          <span class="spike" style="left:56px; top:112px;"></span>
+        </div>
+
+        <div class="arm left">
+          <span class="spike" style="left:18px; top:22px;"></span>
+          <span class="spike" style="left:30px; top:46px;"></span>
+          <span class="spike" style="left:16px; top:68px;"></span>
+        </div>
+
+        <div class="arm right">
+          <span class="spike" style="left:18px; top:20px;"></span>
+          <span class="spike" style="left:30px; top:44px;"></span>
+          <span class="spike" style="left:16px; top:66px;"></span>
+        </div>
       </div>
-
-      <!-- Right flower -->
-      <div class="head" style="--top:185px; --hx:78px; --d:.35s;">
-        <div class="petal" style="--r:-55deg;"></div>
-        <div class="petal" style="--r:-15deg;"></div>
-        <div class="petal" style="--r:25deg;"></div>
-        <div class="core"></div>
-      </div>
-    </div>
-
-    <!-- Grass blades -->
-    <div class="grass" aria-hidden="true">
-      <div class="blade" style="left:70px;  --r:-16deg; --tx:-8px; --d:0s;   height:170px;"></div>
-      <div class="blade" style="left:95px;  --r:-10deg; --tx:-4px; --d:.3s;  height:190px;"></div>
-      <div class="blade" style="left:125px; --r:-6deg;  --tx:-2px; --d:.6s;  height:165px;"></div>
-
-      <div class="blade" style="left:360px; --r:14deg;  --tx:6px;  --d:.1s;  height:175px;"></div>
-      <div class="blade" style="left:395px; --r:9deg;   --tx:3px;  --d:.45s; height:195px;"></div>
-      <div class="blade" style="left:430px; --r:6deg;   --tx:2px;  --d:.8s;  height:165px;"></div>
-
-      <div class="blade" style="left:210px; --r:-9deg;  --tx:-2px; --d:.2s;  height:210px;"></div>
-      <div class="blade" style="left:240px; --r:-4deg;  --tx:-1px; --d:.5s;  height:230px;"></div>
-      <div class="blade" style="left:270px; --r:4deg;   --tx:1px;  --d:.7s;  height:220px;"></div>
-      <div class="blade" style="left:300px; --r:10deg;  --tx:2px;  --d:1s;   height:200px;"></div>
     </div>
 
     <div class="vignette"></div>
   </div>
 
   <script>
-    // Subtle pulse on tap/click (no text, no UI)
     const pulse = document.getElementById('pulse');
-    const tap = document.getElementById('tap');
-
-    tap.addEventListener('click', () => {
+    document.getElementById('tap').addEventListener('click', () => {
       pulse.classList.remove('on');
-      void pulse.offsetWidth; // restart animation
+      void pulse.offsetWidth;
       pulse.classList.add('on');
     }, {passive:true});
   </script>
 </body>
 </html>
-
